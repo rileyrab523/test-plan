@@ -1,0 +1,284 @@
+Introduction
+
+We want to replace our current page that asks users if they want to take our course survey with a new Confetti Modal.
+
+This modal will be exciting and indicate to our users that we recognize their achievement of completing our Mock Exam, and that we appreciate the dedication it took to reach this point.
+
+We hope that this new eye catching celebration will incite and excite our users to complete our brief course survey so that way we know how we can better help them in the future.
+
+Scope
+In-Scope
+All of our AVLP Accounting Courses
+CIA
+CIA CHAL
+CMA
+CPA
+EA
+Multiple Access Levels
+BSDO
+PREM
+PREM PRO (CPA only)
+Mock Exams 1 & 2
+Out-of-Scope
+Aviation Courses
+DEMO level access
+BANK level access
+TP5
+CRAM/Finish Line
+Study Unit Completion Confetti Modals
+FMAA
+EQE
+
+Suggestions for Differences in Server Testing
+
+The actual scope on the TR might be different than what is mentioned here. In that event, follow the scope on the TR.
+
+SB
+
+SB level testing should be either `Moderate` or more likely, `Extensive`, but with a clear limit on boundaries and what is out-of-scope. Due to the amount of courses and access levels that are going to be affected by this change, more in-depth level testing is appropriate.
+
+All Courses and Parts
+
+All Access Levels for Each Course and Part
+
+All Browsers (Chrome, Edge, Safari)
+
+Mobile Devices (iPad and Smartphone)
+
+Perform the General Regression Tests in a few Study Units in each course and part
+
+Dev
+
+Dev testing can be lighter than the SB testing, but I would still recommend that it be `Moderate` level.
+
+All courses and Parts
+
+Varying access level for each course and part
+
+All browsers
+
+At least one mobile device
+
+Perform the general regression tests in at least 1 Study Unit in each course
+
+Live
+
+Live testing can be `highlights` and markedly lighter than either of the other testing levels preceding it, primarily because of how thorough the testing was for those levels.
+
+All Courses, at least one part from each
+
+Varying access levels for each course
+
+All browsers
+
+At least one mobile device, preferably iPad
+
+Perform the general regression tests in just one Study Unit within each course
+
+Automation
+
+
+Automation with Playwright should be capable of testing many of the test cases described below, and at the very least, Playwright should be created to handle the minimum viable product (MVP), the bare minimum functionality.
+
+The only test cases that would likely prove an issue in Playwright and do not need to be automated are the more complex ones. The ones that ask the tester to navigate to a different page or step before the confetti modal loads. Loading order can be random and difficult to predict reliably. We do not want tests failing due to the modal loading faster than the buttons to take us to where we wanted to go first.
+
+A test suite covering just the MVP should be created first as these are the most quintessential confirmations needed for this milestone so keeping it smaller, simpler, and most importantly, quicker is important. Afterwards, a longer, more in-depth script can be made to test other cases. 
+
+As interacting with the SCC would be a must due to the nature of how the modal appears and that it does not re-appear once dismissed, it is IMPORTANT to keep sensitive information, such as your LDAP and Password, tied to a local .env file so that the information does not get shared anywhere. Remember, always be VERY CAREFUL when using sensitive data like personal information in your code.
+
+Test Cases
+
+Both Mock Exams will have a modal that appear after completing them. Behavior is largely the same between the two, but there are some KEY differences. Read the following carefully to find the differences, but be prepared to repeat test cases for each modal.
+
+1.1 - The Mock Exam 1 Modal
+Confirm the Mock Exam 1 confetti modal appears upon a user's next entry to the Home page of the course after having completed Mock Exam 1
+Confirm that the design matches the Figma
+Confirm that the "Take a survey" button successfully takes you to the survey
+Confirm that after leaving the survey (skipped or submitted) - that the user is taken back to the Home page successfully
+Confirm the modal does not re-appear after being dismissed - test the following ways of dismissal:
+Clicking the "Take a survey!" button
+Clicking the "Go to Final Review" button
+Clicking the "X" button
+Clicking the space outside of the modal
+Pressing the "Esc" key on a keyboard
+
+For the remainder of this Test Plan - referencing having the modal closed while using the term dismiss refer specifically to the above 5 methods of closing it. The Mock Exam 2 will have slightly different ways to dismiss but the intent in using that term is the same.
+
+Confirm that the modal will re-appear if the user does not dismiss it and instead does any of the following:
+Refreshes the page while it is present
+Uses the browser's page forwards and backwards buttons
+Uses devTools to delete the modal element and then refreshes the page
+Closes the browser and re-opens it
+Changes the URL (or goes to a different page using a Bookmark) and then returns to the Home page of the course it appears in
+Confirm that the modal is ADA Compliant
+Confirm there are no related ARC Toolkit errors
+Confirm that the modal can be navigated and interacted with using keyboard controls
+Confirm that NVDA reads out an accurate description of each focused into element of the modal
+Confirm that if the user has completed the course evaluation survey (i.e. submitted the eval after having answered at least one question) BEFORE seeing and dismissing the modal that the modal does not appear.
+This can be tested by going to the Resources page in the left-nav and choosing to take the course evaluation from the tile.
+Confirm that after the dismissal, the modal does not re-appear if you go back and review the Mock Exam
+1.2 - The Mock Exam 2 Confetti Modal
+Confirm the Mock Exam 2 confetti modal appears upon a user's next entry to the Home page of the course after having completed Mock Exam 2
+Confirm that this modal appears regardless of if the course evaluation survey had been completed prior to seeing it
+Confirm the modal does not re-appear after being dismissed - test the following ways of dismissal:
+Clicking the "Close" button
+
+Clicking the "X" button
+Clicking the space outside of the modal
+Pressing the "Esc" key on a keyboard
+Confirm that there is not a button to enter into and take the course evaluation survey
+Confirm that the modal will re-appear if the user does not dismiss it and instead does any of the following:
+Refreshes the page while it is present
+Uses the browser's page forwards and backwards buttons
+Uses devTools to delete the modal element and then refreshes the page
+Closes the browser and re-opens it
+Changes the URL (or goes to a different page using a Bookmark) and then returns to the Home page of the course it appears in
+Confirm that the modal is ADA Compliant
+Confirm there are no related ARC Toolkit errors
+Confirm that the modal can be navigated and interacted with using keyboard controls
+Confirm that NVDA reads out an accurate description of each focused into element of the modal
+Confirm that after the dismissal, the modal does not re-appear if you go back and review the Mock Exam
+1.3 - Other Modal Test Cases
+Confirm that the modal can appear on other steps of Home and not just Steps 3 and 5
+This can be easily tested by deleting the modal element using devTools, going to a different step of Home, and then refreshing the page
+Confirm that the modals do not negatively affect the user experience and functions as would be expected if another modal happened to be present at the same time
+Examples of other modals that could be present at the same time: 
+Coachmarks
+The `i` information button on the Step 3 Home page
+The small menu from clicking the `bell icon`
+The small menu from clicking the `profile icon`
+The “Watch the course overview video” link in Step 1: Onboarding (NOTE: This likely will not be able to be clicked before the modal loads in)
+
+The ICC modal (NOTE: This likely will not be able to be clicked before the modal loads in)
+The Upsell Modal in BSDO courses
+Confirm that the modals will still appear with slower internet speeds
+Confirm that the modals do NOT appear if you are mid-ME and then go back to the Step 3 | 5 Home page
+This can be tested by Signing out while in the middle of an exam
+Confirm that the modals do not appear on any other page besides the Home page of the course
+
+Some example pages:
+SUx menu
+ADQ
+AMCQ
+SIM
+ESSAY
+Video Outline
+HTML Outline
+Focus Questions
+TP5 (SIM BANK, ESSAY BANK, and TEST BANK)
+Any assessment
+Grades page
+Review Sessions
+TEST BANK Evaluation page
+ESSAY and SIM BANK SU Evaluation pages
+Any of the Study Tools pages at the bottom of the SUx menus - Including but not limited to:
+Flashcards
+Notes
+Performance/Grade Report
+Any of the left-nav menu pages - Including but not limited to:
+The Resources page
+The Digital Book page
+Study Planner
+PLED Interface pages
+Confirm that if the modal is present in one course, it is NOT present in a different Part/Section of the same course, or even a different course
+Steps for this test case: 
+Trigger modal
+Sign out/close browser
+Sign in
+Go to a different course
+one with  ME 1 | 2 not completed
+one with ME 1 | 2 completed already - but had already dismissed the modal(s)
+Go to Step 3 | 5 in that course
+Confirm that the modal does re-appear if the user resets via UM their ME and re-takes it 
+Confirm that if the modal was never dismissed prior to the reset, that it does NOT appear
+
+Confirm that the confetti modal appears regardless of how the user returns to Home after completing an ME
+Using the "Return to Course" button at the bottom of the Performance Breakdown page
+Using the "Home" button in the side-nav
+Changing the URL to leave the ME and return to Home
+Confirm that the modal does not appear for a user who migrates from one version of their course to the new version
+Confirm this behavior in:
+A course Part/Section that had completed an ME
+And did NOT dismiss the modal
+And DID dismiss the modal
+ A course Part/Section that had NOT completed an ME
+Confirm that you cannot scroll the page while the modal is present
+Confirm there is no session sharing/cookie shenanigans
+Steps to test this: 
+Trigger the modal on one account
+Sign out
+Log in with a different account that does not have the modal (either due to not having completed ME1 and/or already skipped/taken the survey)
+Confirm that the modal does not appear for that second account
+Confirm that the modal does not appear if the user was mid-ME, signed out and closed browser, and had their realms expire
+Confirm that the modal does not appear if the user then extends their realms since they have not completed their ME
+Confirm that the modal does appear if the user has not been to the Home page since completing their ME and then their realms expire and then they extend their realms
+Confirm that the modal does not appear if the user has already dismissed the modal, lost access to their course, and then extended their realms
+Confirm that the modals appear for PLED users
+Confirm that the user is returned to Step 2 if the modal is slated to appear but the user was in Final Review but Final Review was then disabled via the UM
+Confirm that a user who completes a ME and dismisses the modal then upgrades their course access (i.e. BSDO to PREM) does not see the modal AGAIN
+Confirm that restoring previous course history via the UM accurately remembers if the user was eligible to see one of the modals
+Example test cases:
+User completes ME1 -> user dismisses the modal -> user resets ME and Review Course history -> user signs in and takes a SU -> user then has their ME and Review Course history restored in the UM -> user signs in and does NOT see the modal
+User completes ME1 -> user does NOT dismiss the modal -> user resets ME and Review Course history -> user signs in and takes a SU -> user then has their ME and Review Course history restored in the UM -> user signs in and does NOT see the modal
+Confirm that a user who completes an ME, then has their course realms expire by more than 7 days, and then re-purchases access to the course DOES see the modal upon returning to their course (or does NOT if they dismissed the modal prior to losing access to the course) ((Since PREM users have Access Until You Pass and can extend their realms, this is most likely to happen to a BSDO user)
+
+Confirm that users who complete an ME, enter into a review session, and then leave the review session are appropriately placed back in the Performance Breakdown page
+This is IMPORTANT to check as prior to these changes, ending a ME review session in CIA would take the user to the "ASKEVAL" page
+Confirm that the logging for the method of modal dismissal is accurate. This can be done by:
+
+Open DevTools
+Go to the Network tab
+Make sure that Preserve log is checked
+When you dismiss the modal - look for the "ME1_COMPLETION_MODAL_VIEWED" or "ME2_COMPLETION_MODAL_VIEWED" request and click on it
+Click on the Payload tab within the request
+Confirm you see the following:
+'navigateToSurvey' (chose survey option) ((ME1 only))
+'navigateToFinalReview' (chose Final Review option) ((ME1 only))
+'closeModal' (closed with close button/dismiss button/ESC key)
+'closeModalViaBackdrop' (clicked outside of the modal)
+1.4 - Confetti Modal Responsiveness
+Confirm the modals look good at full screen
+Confirm the modals look good when the browser window is reduced to half
+Use Dev Tools to emulate mobile devices and confirm that the modal matches the Figma for mobile view by checking various devices
+Landscape orientation
+Portrait orientation
+Confirm that repeatedly swapping between device orientations does not negatively affect the modal's responsiveness
+Use real mobile devices to check responsiveness and confirm that the modal matches the Figma for mobile view
+iPad (commonly used device and would also let us check Safari behavior)
+landscape
+portrait
+flip between the two
+A smartphone (smaller and many people have one, type of smartphone doesn't really matter)
+landscape
+portrait
+flip between the two
+1.5 - Initial Implementation - Existing User Test Cases
+Confirm that an EXISTING account that had completed a ME more than 3 days ago from the implementation of these changes does NOT see the modal when they enter their course.
+I.e. If the changes are implemented on 4/18 - then users who completed their most recent ME on 4/14 or earlier do NOT see the modal. A user who completed their most recent ME on 4/15 DOES see the modal.
+Confirm the following test cases for users who might have already completed Mock Exam 1 but... (NOTE: These test cases are assuming that the user is within the date range for even being eligible for seeing the modal)
+
+Never left the Performance Breakdown page - Confirm that they do see the modal upon returning to Home and do not see the old "Take a survey!" page
+Used the left-nav to go to Home, bypassing ever seeing the original "Take a Survey!" page - Confirm that they do see the modal the next time they return to Home
+Choose to SKIP the survey from the "Take a Survey!" page - Confirm that the user does see the modal upon returning to Home
+Choose to SKIP the survey from within the survey itself - Confirm that the user does see the modal
+Choose to SUBMIT the survey but not actually answer a single question - Confirm that the user does see the modal
+Choose to SUBMIT the survey after answering at least one question - Confirm that the user does NOT see the modal
+Confirm that an existing user who recently completed both Mock Exams does NOT see the Mock Exam 1 modal and instead sees only the Mock Exam 2 modal
+Confirm that the modal does appear for previously existing accounts that have not completed the Mock Exams
+
+Confirm this behavior occurs for an account that has not started the Mock Exams
+Confirm this behavior occurs for an account that was in the middle of a Mock Exam
+Confirm that this user does see the modal upon completing their Mock Exam
+Confirm that if an EXISTING user signed out (or closed their browser) while on the "Please take our course survey" page (also known as the "ASKEVAL" page), that the next time they log in they are able to continue using their course without issue
+
+This is IMPORTANT because we are DELETING that page with these changes
+Confirm that for existing users who completed an ME, entered into a review session, and then signed out/close the browser without finishing the review session are NOW able to still finish the review session and are returned to an appropriate page after
+This is IMPORTANT to check as prior to these changes, ending a ME review session in CIA would take the user to the "ASKEVAL" page which has been deleted
+1.6 -  General Regression Testing
+Confirm that ME1 & ME2 behavior still works as expected
+
+Confirm that TP5 still works as expected
+Confirm that the TP5 survey is also unaffected
+Confirm that the SU Completion Confetti modal is unchanged
+Confirm that the SU Manual Completion flow, especially the "ASKEVAL" page has not been changed or affected
+Confirm that the modals do NOT appear in CRAM/Finish Line after completing the MEs
